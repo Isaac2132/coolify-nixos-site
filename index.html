@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coolify no NixOS — Trabalho ADS</title>
+  <style>
+    :root {
+      --bg: #0b0a10;
+      --card: #15131d;
+      --line: #2a2638;
+      --text: #ece9f5;
+      --muted: #a39fb5;
+      --accent: #8b5cf6;
+      --accent-2: #22d3ee;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -200px, #24183f 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 72px 0 48px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line); background: #ffffff08;
+      padding: 6px 14px; border-radius: 999px; font-size: 14px; color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.1; margin: 20px 0 16px; letter-spacing: -0.02em; }
+    h1 span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0 auto; }
+    section { padding: 40px 0; }
+    h2 { font-size: 26px; margin-bottom: 18px; }
+    h2 small { display: block; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
+    p { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 15px; }
+    .icon { font-size: 26px; margin-bottom: 10px; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; text-align: center; min-width: 130px; }
+    .step b { display: block; font-size: 15px; }
+    .step span { font-size: 13px; color: var(--muted); }
+    .arrow { color: var(--accent); font-size: 22px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 15px; }
+    th { color: var(--accent-2); font-weight: 600; background: #ffffff05; }
+    td { color: var(--muted); }
+    td code, p code { color: var(--text); }
+    pre {
+      background: #0f0d16; border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px; overflow-x: auto; font-size: 14px; line-height: 1.55;
+    }
+    code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+    .c { color: #6b6585; }
+    .k { color: #c4b5fd; }
+    .s { color: #86efac; }
+    .n { color: #fcd34d; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+    .compare .card h3 { margin-bottom: 10px; }
+    .compare ul { padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .compare li { margin-bottom: 6px; }
+    footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
+    #relogio { color: var(--text); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="badge"><span class="dot"></span> Site publicado pelo Coolify · servidor NixOS</div>
+      <h1>Seu próprio <span>Heroku / Vercel</span>,<br>no seu servidor.</h1>
+      <p class="lead">
+        Este site foi publicado a partir de um repositório no GitHub pelo <strong>Coolify</strong>,
+        que roda em um servidor <strong>NixOS</strong> configurado inteiramente pelo arquivo
+        <code>configuration.nix</code>.
+      </p>
+    </header>
+
+    <section>
+      <h2><small>Conceito</small>O que é o Coolify?</h2>
+      <p>
+        O Coolify é uma plataforma <strong>open source e self-hosted</strong> para publicar aplicações,
+        bancos de dados e serviços. Ele oferece a praticidade de serviços como Heroku, Vercel e Netlify,
+        com uma diferença: <strong>tudo roda no seu servidor</strong>. Você não paga por aplicação e
+        mantém o controle total dos dados.
+      </p>
+      <br>
+      <div class="grid">
+        <div class="card"><div class="icon">🚀</div><h3>Deploy a partir do Git</h3><p>Cole o link do repositório. A cada <code>git push</code> o Coolify pode republicar sozinho.</p></div>
+        <div class="card"><div class="icon">🐳</div><h3>Tudo em containers</h3><p>Cada app vira um container Docker isolado, fácil de reiniciar, atualizar ou remover.</p></div>
+        <div class="card"><div class="icon">🗄️</div><h3>Bancos com 1 clique</h3><p>PostgreSQL, MySQL, MongoDB e Redis, com backups automáticos.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3>HTTPS automático</h3><p>O proxy Traefik direciona cada domínio e gera o certificado SSL (Let's Encrypt).</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><small>Funcionamento</small>Como este site chegou até você</h2>
+      <div class="flow">
+        <div class="step"><b>GitHub</b><span>código do site</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Coolify</b><span>baixa e monta</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Docker</b><span>container Nginx</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>NixOS</b><span>servidor (VM)</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><b>Navegador</b><span>você</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><small>Arquitetura</small>Os containers do Coolify</h2>
+      <table>
+        <tr><th>Container</th><th>Função</th></tr>
+        <tr><td><code>coolify</code></td><td>Painel web (porta 8000), tempo real e terminal</td></tr>
+        <tr><td><code>coolify-db</code></td><td>PostgreSQL: usuários, projetos e configurações</td></tr>
+        <tr><td><code>coolify-redis</code></td><td>Cache e fila de tarefas (deploys)</td></tr>
+        <tr><td><code>coolify-proxy</code></td><td>Traefik: recebe as portas 80/443 e encaminha cada domínio</td></tr>
+        <tr><td><code>coolify-sentinel</code></td><td>Monitoramento de CPU, memória e disco</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2><small>Infraestrutura como código</small>O servidor descrito em Nix</h2>
+      <p>No NixOS nada é instalado “na mão”. O servidor inteiro é declarado em um arquivo:</p>
+      <br>
+<pre><code><span class="c"># SSH: o Coolify gerencia o servidor por ele</span>
+<span class="k">services.openssh.enable</span> = <span class="n">true</span>;
+
+<span class="c"># Portas: sites (80/443), painel (8000), tempo real e terminal (6001/6002)</span>
+<span class="k">networking.firewall.allowedTCPPorts</span> = [ <span class="n">80 443 8000 6001 6002</span> ];
+
+<span class="c"># Docker: o Coolify e os apps rodam em containers</span>
+<span class="k">virtualisation.docker.enable</span> = <span class="n">true</span>;
+
+<span class="c"># Pré-requisitos que o Coolify verifica no servidor</span>
+<span class="k">environment.systemPackages</span> = <span class="k">with</span> pkgs; [ git curl wget jq openssl ];
+
+<span class="c"># Serviço systemd que baixa, configura e liga o Coolify</span>
+<span class="k">systemd.services.coolify</span> = {
+  <span class="k">after</span>    = [ <span class="s">"docker.service"</span> <span class="s">"network-online.target"</span> ];
+  <span class="k">wantedBy</span> = [ <span class="s">"multi-user.target"</span> ];   <span class="c"># liga no boot</span>
+  <span class="k">script</span>   = <span class="s">'' ... docker-compose up -d ... ''</span>;
+};</code></pre>
+    </section>
+
+    <section>
+      <h2><small>Por que NixOS</small>Instalação tradicional × declarativa</h2>
+      <div class="compare">
+        <div class="card">
+          <h3>Script tradicional (Ubuntu)</h3>
+          <ul>
+            <li><code>curl ... | bash</code> altera o sistema sem deixar registro</li>
+            <li>Difícil saber o que foi instalado</li>
+            <li>Sem volta fácil se algo quebrar</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>NixOS (declarativo)</h3>
+          <ul>
+            <li>Tudo descrito no <code>configuration.nix</code></li>
+            <li>O mesmo arquivo gera o mesmo servidor (reprodutível)</li>
+            <li>Cada <code>nixos-rebuild</code> cria uma geração, com rollback no boot</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Trabalho de Análise e Desenvolvimento de Sistemas · Isaac · NixOS 26.05 + Coolify<br>
+      Hora no seu navegador: <span id="relogio">--:--:--</span>
+    </footer>
+
+  </div>
+  <script>
+    function tick() {
+      document.getElementById('relogio').textContent = new Date().toLocaleTimeString('pt-BR');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
